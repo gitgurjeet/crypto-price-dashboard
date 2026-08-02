@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top left, #151824, #0a0b10 70%);
+    color: #e6e6e6;
+    padding: 30px;
+    perspective: 1200px;
+}
+
+/* ---------- Header ---------- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeDown 0.6s ease both;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #4facfe, #00f2fe, #4facfe);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+.updated {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* ---------- Cards ---------- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: linear-gradient(145deg, #1a1d27, #14161f);
+    border-radius: 14px;
+    padding: 18px;
+    border-left: 4px solid #444;
+    transform-style: preserve-3d;
+    opacity: 0;
+    animation: slideIn 0.6s ease forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px) rotateX(6deg) rotateY(-4deg) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card.up { border-left-color: #2ecc71; }
+.card.down { border-left-color: #e74c3c; }
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 6px;
+}
+
+.card.up .change { color: #2ecc71; font-weight: bold; }
+.card.down .change { color: #e74c3c; font-weight: bold; }
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.card .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.card .marketcap {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* ---------- Charts ---------- */
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.chart-box {
+    background: linear-gradient(145deg, #1a1d27, #14161f);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    opacity: 0;
+    animation: slideIn 0.6s ease forwards;
+    animation-delay: 0.4s;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-box:hover {
+    transform: rotateX(4deg) rotateY(-3deg) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.chart-box img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* ---------- Animations ---------- */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotateX(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}

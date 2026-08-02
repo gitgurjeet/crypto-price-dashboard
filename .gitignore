@@ -1,0 +1,6 @@
+
+data/*.csv
+charts/*.png
+dashboard.html
+__pycache__/
+*.pyc
