@@ -37,8 +37,3 @@ adds to the price history, so the trend chart becomes more meaningful over time.
 Edit the `COINS` list in `fetch_data.py` — use CoinGecko's ID format
 (e.g. "bitcoin", "ethereum", "shiba-inu").
 
-## Posting on LinkedIn
-
-- Take a screenshot of the dashboard (the animated cards look great in a short screen recording too)
-- Push the project to GitHub and link the repo
-- A caption like "Built a real-time crypto dashboard using Python, Pandas, Matplotlib & Seaborn" works well
