@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="300">
+<title>Crypto Price Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <section class="login-panel" id="loginPanel">
+        <div class="login-card">
+            <span class="eyebrow">Student access</span>
+            <h2>CryptoPulse Login</h2>
+            <p>Use the project demo account to unlock the forecasting workspace.</p>
+            <form id="loginForm">
+                <label>Username<input type="text" id="username" autocomplete="username" required></label>
+                <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+                <button type="submit">Login</button>
+                <p class="login-hint">Username: <strong>gurjeet</strong> | Password: <strong>crypto123</strong></p>
+                <p class="form-message" id="loginMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <main id="appShell" class="app-shell is-locked">
+    <header>
+        <h1>Live Crypto Price Comparator</h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+        <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+    </header>
+
+    <section class="workspace-grid">
+        <div class="workspace-card">
+            <span class="eyebrow">Personal workspace</span>
+            <h2>My Crypto Portfolio</h2>
+            <form class="portfolio-form" id="portfolioForm">
+                <select id="portfolioCoin" required><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="tether">Tether (USDT)</option><option value="binancecoin">BNB (BNB)</option><option value="usd-coin">USDC (USDC)</option><option value="ripple">XRP (XRP)</option><option value="solana">Solana (SOL)</option><option value="tron">TRON (TRX)</option><option value="figure-heloc">Figure Heloc (FIGR_HELOC)</option><option value="hyperliquid">Hyperliquid (HYPE)</option><option value="zcash">Zcash (ZEC)</option><option value="monero">Monero (XMR)</option><option value="dogecoin">Dogecoin (DOGE)</option><option value="leo-token">LEO Token (LEO)</option><option value="whitebit">WhiteBIT Coin (WBT)</option><option value="chainlink">Chainlink (LINK)</option><option value="usds">USDS (USDS)</option><option value="cardano">Cardano (ADA)</option><option value="ethena-usde">Ethena USDe (USDE)</option><option value="stellar">Stellar (XLM)</option><option value="dai">Dai (DAI)</option><option value="bitcoin-cash">Bitcoin Cash (BCH)</option><option value="near">NEAR Protocol (NEAR)</option><option value="litecoin">Litecoin (LTC)</option><option value="canton-network">Canton (CC)</option><option value="avalanche-2">Avalanche (AVAX)</option><option value="tether-gold">Tether Gold (XAUT)</option><option value="ripple-usd">Ripple USD (RLUSD)</option><option value="usd1-wlfi">USD1 (USD1)</option><option value="uniswap">Uniswap (UNI)</option><option value="the-open-network">Gram (prev. Toncoin) (GRAM)</option><option value="sui">Sui (SUI)</option><option value="global-dollar">Global Dollar (USDG)</option><option value="ondo-us-dollar-yield">Ondo US Dollar Yield (USDY)</option><option value="paypal-usd">PayPal USD (PYUSD)</option><option value="rain">Rain (RAIN)</option><option value="hedera-hashgraph">Hedera (HBAR)</option><option value="bittensor">Bittensor (TAO)</option><option value="shiba-inu">Shiba Inu (SHIB)</option><option value="crypto-com-chain">Cronos (CRO)</option><option value="spiko-amundi-overnight-swap-fund-eur">Spiko Amundi Overnight Swap Fund (EUR) (EURSAFO)</option><option value="quant-network">Quant (QNT)</option><option value="hashnote-usyc">Circle USYC (USYC)</option><option value="memecore">MemeCore (M)</option><option value="falcon-finance">Falcon USD (USDF)</option><option value="okb">OKB (OKB)</option><option value="united-stables">United Stables (U)</option><option value="pax-gold">PAX Gold (PAXG)</option><option value="blackrock-usd-institutional-digital-liquidity-fund">BlackRock USD Institutional Digital Liquidity Fund (BUIDL)</option><option value="aave">Aave (AAVE)</option></select>
+                <input type="number" id="portfolioAmount" min="0" step="0.0001" placeholder="Holdings" required>
+                <button type="submit">Add Coin</button>
+            </form>
+            <div class="portfolio-summary">
+                <span>Total Value</span>
+                <strong id="portfolioValue">$0.00</strong>
+            </div>
+            <div class="portfolio-list" id="portfolioList"></div>
+        </div>
+        <div class="workspace-card">
+            <span class="eyebrow">Email alert</span>
+            <h2>Forecast Notification</h2>
+            <p class="workspace-copy">Enter your email and choose a coin. The dashboard prepares a mail alert draft with the latest 7-day forecast watch note.</p>
+            <form class="notify-form" id="notifyForm">
+                <input type="email" id="notifyEmail" placeholder="your@email.com" required>
+                <select id="notifyCoin" required><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="tether">Tether (USDT)</option><option value="binancecoin">BNB (BNB)</option><option value="usd-coin">USDC (USDC)</option><option value="ripple">XRP (XRP)</option><option value="solana">Solana (SOL)</option><option value="tron">TRON (TRX)</option><option value="figure-heloc">Figure Heloc (FIGR_HELOC)</option><option value="hyperliquid">Hyperliquid (HYPE)</option><option value="zcash">Zcash (ZEC)</option><option value="monero">Monero (XMR)</option><option value="dogecoin">Dogecoin (DOGE)</option><option value="leo-token">LEO Token (LEO)</option><option value="whitebit">WhiteBIT Coin (WBT)</option><option value="chainlink">Chainlink (LINK)</option><option value="usds">USDS (USDS)</option><option value="cardano">Cardano (ADA)</option><option value="ethena-usde">Ethena USDe (USDE)</option><option value="stellar">Stellar (XLM)</option><option value="dai">Dai (DAI)</option><option value="bitcoin-cash">Bitcoin Cash (BCH)</option><option value="near">NEAR Protocol (NEAR)</option><option value="litecoin">Litecoin (LTC)</option><option value="canton-network">Canton (CC)</option><option value="avalanche-2">Avalanche (AVAX)</option><option value="tether-gold">Tether Gold (XAUT)</option><option value="ripple-usd">Ripple USD (RLUSD)</option><option value="usd1-wlfi">USD1 (USD1)</option><option value="uniswap">Uniswap (UNI)</option><option value="the-open-network">Gram (prev. Toncoin) (GRAM)</option><option value="sui">Sui (SUI)</option><option value="global-dollar">Global Dollar (USDG)</option><option value="ondo-us-dollar-yield">Ondo US Dollar Yield (USDY)</option><option value="paypal-usd">PayPal USD (PYUSD)</option><option value="rain">Rain (RAIN)</option><option value="hedera-hashgraph">Hedera (HBAR)</option><option value="bittensor">Bittensor (TAO)</option><option value="shiba-inu">Shiba Inu (SHIB)</option><option value="crypto-com-chain">Cronos (CRO)</option><option value="spiko-amundi-overnight-swap-fund-eur">Spiko Amundi Overnight Swap Fund (EUR) (EURSAFO)</option><option value="quant-network">Quant (QNT)</option><option value="hashnote-usyc">Circle USYC (USYC)</option><option value="memecore">MemeCore (M)</option><option value="falcon-finance">Falcon USD (USDF)</option><option value="okb">OKB (OKB)</option><option value="united-stables">United Stables (U)</option><option value="pax-gold">PAX Gold (PAXG)</option><option value="blackrock-usd-institutional-digital-liquidity-fund">BlackRock USD Institutional Digital Liquidity Fund (BUIDL)</option><option value="aave">Aave (AAVE)</option></select>
+                <button type="submit">Create Mail Alert</button>
+            </form>
+            <p class="form-message" id="notifyMessage"></p>
+        </div>
+    </section>
+
+    <section class="controls-bar">
+        <input type="text" id="coinSearch" placeholder="Search coin by name or symbol..." class="search-input">
+        <button id="currencyToggle" class="toggle-button" data-currency="usd">Show in &#8377; INR</button>
+    </section>
+
+    <section class="fear-greed">
+        <div class="fg-card">
+            <h3>Fear &amp; Greed Index</h3>
+            <p class="fg-value">11</p>
+            <p class="fg-label">Extreme Fear</p>
+        </div>
+    </section>
+    <section class="news-section">
+        <div class="calc-card">
+            <h3>📰 Crypto News &amp; Sentiment</h3>
+            <p class="dca-copy">Overall market sentiment from recent headlines: <strong class="sentiment-negative">Negative</strong></p>
+            <div class="news-list">
+<a href="https://www.coindesk.com/" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>More on the pending oversight hearings: State of Crypto</p>
+</a>
+
+<a href="https://www.coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Bitcoin's quantum security challenge extends to bridges, custodians and millions of coins</p>
+</a>
+
+<a href="https://www.coindesk.com/markets/2026/11/21/bitcoin-bounces-9-from-two-year-low-to-retake-usd60-000-as-traders-eye-monday-s-stock-open" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Bitcoin rebounds above $60,000 after $1.8 billion crypto liquidation wave</p>
+</a>
+
+<a href="https://www.coindesk.com/business/2026/11/21/cross-chain-protocol-chainflip-s-flip-tanks-30-after-suspected-usd4-86-million-vault-drain" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Cross-chain protocol Chainflip's FLIP tanks 30% after suspected $4.86 million vault drain</p>
+</a>
+
+<a href="https://www.coindesk.com/tech/2026/11/21/openai-anthropic-and-rivals-seek-ai-agent-rules-to-prevent-commerce-chaos" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>OpenAI, Anthropic and rivals seek AI agent rules to prevent commerce chaos</p>
+</a>
+
+<a href="https://www.coindesk.com/markets/2026/11/21/ether-treasury-firm-btcs-warns-sec-its-usd54-million-aave-loan-could-be-liquidated" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Ether treasury firm BTCS warns SEC its $54 million Aave loan could be liquidated</p>
+</a>
+
+<a href="https://www.coindesk.com/markets/2026/11/21/bitcoin-nodes-could-be-stalled-by-repeating-one-id-50-000-times-ai-found-the-bug" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Bitcoin nodes could be stalled by repeating one ID 50,000 times. AI found the bug</p>
+</a>
+
+<a href="https://www.coindesk.com/markets/2026/11/21/xrp-falls-10-as-long-bets-unwind-and-etf-assets-slip-below-usd1-billion" target="_blank" class="news-item news-negative">
+    <span class="news-tag">Negative</span>
+    <p>XRP falls 10% as long bets unwind and ETF assets slip below $1 billion</p>
+</a>
+
+<a href="https://www.coindesk.com/markets/2026/11/21/bitcoin-tanks-below-usd57-000-for-the-first-time-in-two-years-and-its-not-alone" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Bitcoin tanks below $57,000 for the first time in two years, and its not alone</p>
+</a>
+
+<a href="https://www.coindesk.com/policy/2026/11/20/kalshi-races-to-get-ahead-of-new-york-order-that-could-shut-down-exchange" target="_blank" class="news-item news-neutral">
+    <span class="news-tag">Neutral</span>
+    <p>Kalshi races to get ahead of New York order that could shut down exchange</p>
+</a>
+</div>
+        </div>
+    </section>
+
+    <section class="cards-grid">
+        
+<a href="pages/bitcoin.html" class="card-link">
+<div class="card up" data-rank="1" data-change="1.69"
+     data-name="bitcoin" data-symbol="btc"
+     data-price-usd="60430.0" data-price-inr="5588643.0"
+     style="animation-delay: 0.0s">
+    <div class="card-top">
+        <span class="symbol">#1 BTC</span>
+        <span class="change">+1.69%</span>
+    </div>
+    <h2>Bitcoin</h2>
+    <p class="price price-display">$60,430.00</p>
+    <p class="marketcap">Market Cap: $1,215,678,841,366</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/ethereum.html" class="card-link">
+<div class="card up" data-rank="2" data-change="2.01"
+     data-name="ethereum" data-symbol="eth"
+     data-price-usd="1700.36" data-price-inr="157251.0"
+     style="animation-delay: 0.05s">
+    <div class="card-top">
+        <span class="symbol">#2 ETH</span>
+        <span class="change">+2.01%</span>
+    </div>
+    <h2>Ethereum</h2>
+    <p class="price price-display">$1,700.36</p>
+    <p class="marketcap">Market Cap: $207,857,203,307</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/tether.html" class="card-link">
+<div class="card up" data-rank="3" data-change="0.04"
+     data-name="tether" data-symbol="usdt"
+     data-price-usd="0.998675" data-price-inr="92.36"
+     style="animation-delay: 0.1s">
+    <div class="card-top">
+        <span class="symbol">#3 USDT</span>
+        <span class="change">+0.04%</span>
+    </div>
+    <h2>Tether</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $174,607,655,616</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/binancecoin.html" class="card-link">
+<div class="card up" data-rank="4" data-change="1.57"
+     data-name="bnb" data-symbol="bnb"
+     data-price-usd="550.98" data-price-inr="50953.0"
+     style="animation-delay: 0.15s">
+    <div class="card-top">
+        <span class="symbol">#4 BNB</span>
+        <span class="change">+1.57%</span>
+    </div>
+    <h2>BNB</h2>
+    <p class="price price-display">$550.98</p>
+    <p class="marketcap">Market Cap: $72,467,466,534</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/usd-coin.html" class="card-link">
+<div class="card up" data-rank="5" data-change="0.01"
+     data-name="usdc" data-symbol="usdc"
+     data-price-usd="0.999342" data-price-inr="92.42"
+     style="animation-delay: 0.2s">
+    <div class="card-top">
+        <span class="symbol">#5 USDC</span>
+        <span class="change">+0.01%</span>
+    </div>
+    <h2>USDC</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $68,392,671,049</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/ripple.html" class="card-link">
+<div class="card down" data-rank="6" data-change="-0.75"
+     data-name="xrp" data-symbol="xrp"
+     data-price-usd="0.913055" data-price-inr="84.43"
+     style="animation-delay: 0.25s">
+    <div class="card-top">
+        <span class="symbol">#6 XRP</span>
+        <span class="change">-0.75%</span>
+    </div>
+    <h2>XRP</h2>
+    <p class="price price-display">$0.91</p>
+    <p class="marketcap">Market Cap: $57,998,274,589</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/solana.html" class="card-link">
+<div class="card up" data-rank="7" data-change="0.68"
+     data-name="solana" data-symbol="sol"
+     data-price-usd="69.91" data-price-inr="6465.05"
+     style="animation-delay: 0.3s">
+    <div class="card-top">
+        <span class="symbol">#7 SOL</span>
+        <span class="change">+0.68%</span>
+    </div>
+    <h2>Solana</h2>
+    <p class="price price-display">$69.91</p>
+    <p class="marketcap">Market Cap: $41,390,657,394</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/tron.html" class="card-link">
+<div class="card down" data-rank="8" data-change="-0.24"
+     data-name="tron" data-symbol="trx"
+     data-price-usd="0.303915" data-price-inr="28.1"
+     style="animation-delay: 0.35s">
+    <div class="card-top">
+        <span class="symbol">#8 TRX</span>
+        <span class="change">-0.24%</span>
+    </div>
+    <h2>TRON</h2>
+    <p class="price price-display">$0.30</p>
+    <p class="marketcap">Market Cap: $28,887,109,955</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/figure-heloc.html" class="card-link">
+<div class="card down" data-rank="9" data-change="-1.14"
+     data-name="figure heloc" data-symbol="figr_heloc"
+     data-price-usd="1.056" data-price-inr="97.68"
+     style="animation-delay: 0.4s">
+    <div class="card-top">
+        <span class="symbol">#9 FIGR_HELOC</span>
+        <span class="change">-1.14%</span>
+    </div>
+    <h2>Figure Heloc</h2>
+    <p class="price price-display">$1.06</p>
+    <p class="marketcap">Market Cap: $28,644,056,454</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/hyperliquid.html" class="card-link">
+<div class="card up" data-rank="10" data-change="1.52"
+     data-name="hyperliquid" data-symbol="hype"
+     data-price-usd="61.44" data-price-inr="5682.74"
+     style="animation-delay: 0.45s">
+    <div class="card-top">
+        <span class="symbol">#10 HYPE</span>
+        <span class="change">+1.52%</span>
+    </div>
+    <h2>Hyperliquid</h2>
+    <p class="price price-display">$61.44</p>
+    <p class="marketcap">Market Cap: $14,605,965,370</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/zcash.html" class="card-link">
+<div class="card up" data-rank="11" data-change="1.8"
+     data-name="zcash" data-symbol="zec"
+     data-price-usd="778.84" data-price-inr="72055.0"
+     style="animation-delay: 0.5s">
+    <div class="card-top">
+        <span class="symbol">#11 ZEC</span>
+        <span class="change">+1.80%</span>
+    </div>
+    <h2>Zcash</h2>
+    <p class="price price-display">$778.84</p>
+    <p class="marketcap">Market Cap: $13,279,604,055</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/monero.html" class="card-link">
+<div class="card up" data-rank="12" data-change="1.28"
+     data-name="monero" data-symbol="xmr"
+     data-price-usd="492.51" data-price-inr="45519.0"
+     style="animation-delay: 0.55s">
+    <div class="card-top">
+        <span class="symbol">#12 XMR</span>
+        <span class="change">+1.28%</span>
+    </div>
+    <h2>Monero</h2>
+    <p class="price price-display">$492.51</p>
+    <p class="marketcap">Market Cap: $9,282,475,414</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/dogecoin.html" class="card-link">
+<div class="card down" data-rank="13" data-change="-0.18"
+     data-name="dogecoin" data-symbol="doge"
+     data-price-usd="0.054372" data-price-inr="5.03"
+     style="animation-delay: 0.6s">
+    <div class="card-top">
+        <span class="symbol">#13 DOGE</span>
+        <span class="change">-0.18%</span>
+    </div>
+    <h2>Dogecoin</h2>
+    <p class="price price-display">$0.05</p>
+    <p class="marketcap">Market Cap: $8,529,281,406</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/leo-token.html" class="card-link">
+<div class="card up" data-rank="14" data-change="1.47"
+     data-name="leo token" data-symbol="leo"
+     data-price-usd="9.27" data-price-inr="856.92"
+     style="animation-delay: 0.65s">
+    <div class="card-top">
+        <span class="symbol">#14 LEO</span>
+        <span class="change">+1.47%</span>
+    </div>
+    <h2>LEO Token</h2>
+    <p class="price price-display">$9.27</p>
+    <p class="marketcap">Market Cap: $8,523,353,869</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/whitebit.html" class="card-link">
+<div class="card up" data-rank="15" data-change="1.62"
+     data-name="whitebit coin" data-symbol="wbt"
+     data-price-usd="58.0" data-price-inr="5363.34"
+     style="animation-delay: 0.7s">
+    <div class="card-top">
+        <span class="symbol">#15 WBT</span>
+        <span class="change">+1.62%</span>
+    </div>
+    <h2>WhiteBIT Coin</h2>
+    <p class="price price-display">$58.00</p>
+    <p class="marketcap">Market Cap: $6,880,402,447</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/chainlink.html" class="card-link">
+<div class="card up" data-rank="16" data-change="2.21"
+     data-name="chainlink" data-symbol="link"
+     data-price-usd="8.73" data-price-inr="806.97"
+     style="animation-delay: 0.75s">
+    <div class="card-top">
+        <span class="symbol">#16 LINK</span>
+        <span class="change">+2.21%</span>
+    </div>
+    <h2>Chainlink</h2>
+    <p class="price price-display">$8.73</p>
+    <p class="marketcap">Market Cap: $6,693,186,388</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/usds.html" class="card-link">
+<div class="card down" data-rank="17" data-change="-0.04"
+     data-name="usds" data-symbol="usds"
+     data-price-usd="0.999893" data-price-inr="92.47"
+     style="animation-delay: 0.8s">
+    <div class="card-top">
+        <span class="symbol">#17 USDS</span>
+        <span class="change">-0.04%</span>
+    </div>
+    <h2>USDS</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $6,456,135,338</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/cardano.html" class="card-link">
+<div class="card down" data-rank="18" data-change="-0.04"
+     data-name="cardano" data-symbol="ada"
+     data-price-usd="0.142056" data-price-inr="13.14"
+     style="animation-delay: 0.85s">
+    <div class="card-top">
+        <span class="symbol">#18 ADA</span>
+        <span class="change">-0.04%</span>
+    </div>
+    <h2>Cardano</h2>
+    <p class="price price-display">$0.14</p>
+    <p class="marketcap">Market Cap: $5,340,251,035</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/ethena-usde.html" class="card-link">
+<div class="card up" data-rank="19" data-change="0.02"
+     data-name="ethena usde" data-symbol="usde"
+     data-price-usd="0.999021" data-price-inr="92.39"
+     style="animation-delay: 0.9s">
+    <div class="card-top">
+        <span class="symbol">#19 USDE</span>
+        <span class="change">+0.02%</span>
+    </div>
+    <h2>Ethena USDe</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $4,851,482,365</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/stellar.html" class="card-link">
+<div class="card down" data-rank="20" data-change="-1.55"
+     data-name="stellar" data-symbol="xlm"
+     data-price-usd="0.125292" data-price-inr="11.59"
+     style="animation-delay: 0.95s">
+    <div class="card-top">
+        <span class="symbol">#20 XLM</span>
+        <span class="change">-1.55%</span>
+    </div>
+    <h2>Stellar</h2>
+    <p class="price price-display">$0.13</p>
+    <p class="marketcap">Market Cap: $4,441,351,388</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/dai.html" class="card-link">
+<div class="card down" data-rank="21" data-change="-0.03"
+     data-name="dai" data-symbol="dai"
+     data-price-usd="1.0" data-price-inr="92.48"
+     style="animation-delay: 1.0s">
+    <div class="card-top">
+        <span class="symbol">#21 DAI</span>
+        <span class="change">-0.03%</span>
+    </div>
+    <h2>Dai</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $4,360,323,849</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/bitcoin-cash.html" class="card-link">
+<div class="card down" data-rank="22" data-change="-1.55"
+     data-name="bitcoin cash" data-symbol="bch"
+     data-price-usd="194.35" data-price-inr="17970.04"
+     style="animation-delay: 1.05s">
+    <div class="card-top">
+        <span class="symbol">#22 BCH</span>
+        <span class="change">-1.55%</span>
+    </div>
+    <h2>Bitcoin Cash</h2>
+    <p class="price price-display">$194.35</p>
+    <p class="marketcap">Market Cap: $3,910,548,748</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/near.html" class="card-link">
+<div class="card up" data-rank="23" data-change="2.74"
+     data-name="near protocol" data-symbol="near"
+     data-price-usd="2.95" data-price-inr="272.36"
+     style="animation-delay: 1.1s">
+    <div class="card-top">
+        <span class="symbol">#23 NEAR</span>
+        <span class="change">+2.74%</span>
+    </div>
+    <h2>NEAR Protocol</h2>
+    <p class="price price-display">$2.95</p>
+    <p class="marketcap">Market Cap: $3,867,842,987</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/litecoin.html" class="card-link">
+<div class="card up" data-rank="24" data-change="0.65"
+     data-name="litecoin" data-symbol="ltc"
+     data-price-usd="39.63" data-price-inr="3665.15"
+     style="animation-delay: 1.15s">
+    <div class="card-top">
+        <span class="symbol">#24 LTC</span>
+        <span class="change">+0.65%</span>
+    </div>
+    <h2>Litecoin</h2>
+    <p class="price price-display">$39.63</p>
+    <p class="marketcap">Market Cap: $3,086,958,993</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/canton-network.html" class="card-link">
+<div class="card down" data-rank="25" data-change="-0.79"
+     data-name="canton" data-symbol="cc"
+     data-price-usd="0.073806" data-price-inr="6.83"
+     style="animation-delay: 1.2s">
+    <div class="card-top">
+        <span class="symbol">#25 CC</span>
+        <span class="change">-0.79%</span>
+    </div>
+    <h2>Canton</h2>
+    <p class="price price-display">$0.07</p>
+    <p class="marketcap">Market Cap: $2,960,619,474</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/avalanche-2.html" class="card-link">
+<div class="card up" data-rank="26" data-change="0.81"
+     data-name="avalanche" data-symbol="avax"
+     data-price-usd="6.57" data-price-inr="607.57"
+     style="animation-delay: 1.25s">
+    <div class="card-top">
+        <span class="symbol">#26 AVAX</span>
+        <span class="change">+0.81%</span>
+    </div>
+    <h2>Avalanche</h2>
+    <p class="price price-display">$6.57</p>
+    <p class="marketcap">Market Cap: $2,934,917,125</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/tether-gold.html" class="card-link">
+<div class="card up" data-rank="27" data-change="0.91"
+     data-name="tether gold" data-symbol="xaut"
+     data-price-usd="3569.52" data-price-inr="330096.0"
+     style="animation-delay: 1.3s">
+    <div class="card-top">
+        <span class="symbol">#27 XAUT</span>
+        <span class="change">+0.91%</span>
+    </div>
+    <h2>Tether Gold</h2>
+    <p class="price price-display">$3,569.52</p>
+    <p class="marketcap">Market Cap: $2,887,217,639</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/ripple-usd.html" class="card-link">
+<div class="card down" data-rank="28" data-change="-0.04"
+     data-name="ripple usd" data-symbol="rlusd"
+     data-price-usd="0.999944" data-price-inr="92.47"
+     style="animation-delay: 1.35s">
+    <div class="card-top">
+        <span class="symbol">#28 RLUSD</span>
+        <span class="change">-0.04%</span>
+    </div>
+    <h2>Ripple USD</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $2,873,498,224</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/usd1-wlfi.html" class="card-link">
+<div class="card up" data-rank="29" data-change="0.03"
+     data-name="usd1" data-symbol="usd1"
+     data-price-usd="0.999452" data-price-inr="92.43"
+     style="animation-delay: 1.4s">
+    <div class="card-top">
+        <span class="symbol">#29 USD1</span>
+        <span class="change">+0.03%</span>
+    </div>
+    <h2>USD1</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $2,847,467,835</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/uniswap.html" class="card-link">
+<div class="card down" data-rank="30" data-change="-0.52"
+     data-name="uniswap" data-symbol="uni"
+     data-price-usd="4.64" data-price-inr="429.12"
+     style="animation-delay: 1.45s">
+    <div class="card-top">
+        <span class="symbol">#30 UNI</span>
+        <span class="change">-0.52%</span>
+    </div>
+    <h2>Uniswap</h2>
+    <p class="price price-display">$4.64</p>
+    <p class="marketcap">Market Cap: $2,819,543,148</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/the-open-network.html" class="card-link">
+<div class="card up" data-rank="31" data-change="2.75"
+     data-name="gram (prev. toncoin)" data-symbol="gram"
+     data-price-usd="0.964942" data-price-inr="89.22"
+     style="animation-delay: 1.5s">
+    <div class="card-top">
+        <span class="symbol">#31 GRAM</span>
+        <span class="change">+2.75%</span>
+    </div>
+    <h2>Gram (prev. Toncoin)</h2>
+    <p class="price price-display">$0.96</p>
+    <p class="marketcap">Market Cap: $2,775,342,734</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/sui.html" class="card-link">
+<div class="card up" data-rank="32" data-change="0.48"
+     data-name="sui" data-symbol="sui"
+     data-price-usd="0.641522" data-price-inr="59.33"
+     style="animation-delay: 1.55s">
+    <div class="card-top">
+        <span class="symbol">#32 SUI</span>
+        <span class="change">+0.48%</span>
+    </div>
+    <h2>Sui</h2>
+    <p class="price price-display">$0.64</p>
+    <p class="marketcap">Market Cap: $2,656,114,974</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/global-dollar.html" class="card-link">
+<div class="card down" data-rank="33" data-change="-0.03"
+     data-name="global dollar" data-symbol="usdg"
+     data-price-usd="1.0" data-price-inr="92.48"
+     style="animation-delay: 1.6s">
+    <div class="card-top">
+        <span class="symbol">#33 USDG</span>
+        <span class="change">-0.03%</span>
+    </div>
+    <h2>Global Dollar</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $2,600,221,963</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/ondo-us-dollar-yield.html" class="card-link">
+<div class="card down" data-rank="34" data-change="-0.1"
+     data-name="ondo us dollar yield" data-symbol="usdy"
+     data-price-usd="1.15" data-price-inr="106.59"
+     style="animation-delay: 1.65s">
+    <div class="card-top">
+        <span class="symbol">#34 USDY</span>
+        <span class="change">-0.10%</span>
+    </div>
+    <h2>Ondo US Dollar Yield</h2>
+    <p class="price price-display">$1.15</p>
+    <p class="marketcap">Market Cap: $2,370,005,554</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/paypal-usd.html" class="card-link">
+<div class="card down" data-rank="35" data-change="-0.09"
+     data-name="paypal usd" data-symbol="pyusd"
+     data-price-usd="0.999363" data-price-inr="92.42"
+     style="animation-delay: 1.7s">
+    <div class="card-top">
+        <span class="symbol">#35 PYUSD</span>
+        <span class="change">-0.09%</span>
+    </div>
+    <h2>PayPal USD</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $2,322,591,196</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/rain.html" class="card-link">
+<div class="card down" data-rank="36" data-change="-8.84"
+     data-name="rain" data-symbol="rain"
+     data-price-usd="0.00324224" data-price-inr="0.299849"
+     style="animation-delay: 1.75s">
+    <div class="card-top">
+        <span class="symbol">#36 RAIN</span>
+        <span class="change">-8.84%</span>
+    </div>
+    <h2>Rain</h2>
+    <p class="price price-display">$0.00</p>
+    <p class="marketcap">Market Cap: $2,316,217,980</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/hedera-hashgraph.html" class="card-link">
+<div class="card down" data-rank="37" data-change="-0.48"
+     data-name="hedera" data-symbol="hbar"
+     data-price-usd="0.050465" data-price-inr="4.67"
+     style="animation-delay: 1.8s">
+    <div class="card-top">
+        <span class="symbol">#37 HBAR</span>
+        <span class="change">-0.48%</span>
+    </div>
+    <h2>Hedera</h2>
+    <p class="price price-display">$0.05</p>
+    <p class="marketcap">Market Cap: $2,237,497,770</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/bittensor.html" class="card-link">
+<div class="card up" data-rank="38" data-change="1.66"
+     data-name="bittensor" data-symbol="tao"
+     data-price-usd="187.64" data-price-inr="17354.72"
+     style="animation-delay: 1.85s">
+    <div class="card-top">
+        <span class="symbol">#38 TAO</span>
+        <span class="change">+1.66%</span>
+    </div>
+    <h2>Bittensor</h2>
+    <p class="price price-display">$187.64</p>
+    <p class="marketcap">Market Cap: $2,202,695,572</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/shiba-inu.html" class="card-link">
+<div class="card down" data-rank="39" data-change="-1.43"
+     data-name="shiba inu" data-symbol="shib"
+     data-price-usd="3.55e-06" data-price-inr="0.00032842"
+     style="animation-delay: 1.9s">
+    <div class="card-top">
+        <span class="symbol">#39 SHIB</span>
+        <span class="change">-1.43%</span>
+    </div>
+    <h2>Shiba Inu</h2>
+    <p class="price price-display">$0.00</p>
+    <p class="marketcap">Market Cap: $2,091,752,007</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/crypto-com-chain.html" class="card-link">
+<div class="card down" data-rank="40" data-change="-1.96"
+     data-name="cronos" data-symbol="cro"
+     data-price-usd="0.03995984" data-price-inr="3.7"
+     style="animation-delay: 1.95s">
+    <div class="card-top">
+        <span class="symbol">#40 CRO</span>
+        <span class="change">-1.96%</span>
+    </div>
+    <h2>Cronos</h2>
+    <p class="price price-display">$0.04</p>
+    <p class="marketcap">Market Cap: $2,076,939,219</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/spiko-amundi-overnight-swap-fund-eur.html" class="card-link">
+<div class="card up" data-rank="41" data-change="0.16"
+     data-name="spiko amundi overnight swap fund (eur)" data-symbol="eursafo"
+     data-price-usd="1.12" data-price-inr="103.41"
+     style="animation-delay: 2.0s">
+    <div class="card-top">
+        <span class="symbol">#41 EURSAFO</span>
+        <span class="change">+0.16%</span>
+    </div>
+    <h2>Spiko Amundi Overnight Swap Fund (EUR)</h2>
+    <p class="price price-display">$1.12</p>
+    <p class="marketcap">Market Cap: $2,054,871,775</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/quant-network.html" class="card-link">
+<div class="card down" data-rank="42" data-change="-0.07"
+     data-name="quant" data-symbol="qnt"
+     data-price-usd="140.51" data-price-inr="12992.06"
+     style="animation-delay: 2.05s">
+    <div class="card-top">
+        <span class="symbol">#42 QNT</span>
+        <span class="change">-0.07%</span>
+    </div>
+    <h2>Quant</h2>
+    <p class="price price-display">$140.51</p>
+    <p class="marketcap">Market Cap: $2,044,688,181</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/hashnote-usyc.html" class="card-link">
+<div class="card up" data-rank="43" data-change="0.0"
+     data-name="circle usyc" data-symbol="usyc"
+     data-price-usd="1.14" data-price-inr="105.87"
+     style="animation-delay: 2.1s">
+    <div class="card-top">
+        <span class="symbol">#43 USYC</span>
+        <span class="change">+0.00%</span>
+    </div>
+    <h2>Circle USYC</h2>
+    <p class="price price-display">$1.14</p>
+    <p class="marketcap">Market Cap: $2,016,987,416</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/memecore.html" class="card-link">
+<div class="card up" data-rank="44" data-change="1.12"
+     data-name="memecore" data-symbol="m"
+     data-price-usd="0.750497" data-price-inr="69.43"
+     style="animation-delay: 2.15s">
+    <div class="card-top">
+        <span class="symbol">#44 M</span>
+        <span class="change">+1.12%</span>
+    </div>
+    <h2>MemeCore</h2>
+    <p class="price price-display">$0.75</p>
+    <p class="marketcap">Market Cap: $1,726,159,205</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/falcon-finance.html" class="card-link">
+<div class="card up" data-rank="45" data-change="0.03"
+     data-name="falcon usd" data-symbol="usdf"
+     data-price-usd="0.995728" data-price-inr="92.08"
+     style="animation-delay: 2.2s">
+    <div class="card-top">
+        <span class="symbol">#45 USDF</span>
+        <span class="change">+0.03%</span>
+    </div>
+    <h2>Falcon USD</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $1,711,375,007</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/okb.html" class="card-link">
+<div class="card up" data-rank="46" data-change="3.17"
+     data-name="okb" data-symbol="okb"
+     data-price-usd="80.85" data-price-inr="7477.77"
+     style="animation-delay: 2.25s">
+    <div class="card-top">
+        <span class="symbol">#46 OKB</span>
+        <span class="change">+3.17%</span>
+    </div>
+    <h2>OKB</h2>
+    <p class="price price-display">$80.85</p>
+    <p class="marketcap">Market Cap: $1,698,188,100</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/united-stables.html" class="card-link">
+<div class="card down" data-rank="47" data-change="-0.01"
+     data-name="united stables" data-symbol="u"
+     data-price-usd="0.999841" data-price-inr="92.47"
+     style="animation-delay: 2.3s">
+    <div class="card-top">
+        <span class="symbol">#47 U</span>
+        <span class="change">-0.01%</span>
+    </div>
+    <h2>United Stables</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $1,640,874,439</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/pax-gold.html" class="card-link">
+<div class="card up" data-rank="48" data-change="0.86"
+     data-name="pax gold" data-symbol="paxg"
+     data-price-usd="3569.21" data-price-inr="330071.0"
+     style="animation-delay: 2.35s">
+    <div class="card-top">
+        <span class="symbol">#48 PAXG</span>
+        <span class="change">+0.86%</span>
+    </div>
+    <h2>PAX Gold</h2>
+    <p class="price price-display">$3,569.21</p>
+    <p class="marketcap">Market Cap: $1,596,566,814</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/blackrock-usd-institutional-digital-liquidity-fund.html" class="card-link">
+<div class="card up" data-rank="49" data-change="0.0"
+     data-name="blackrock usd institutional digital liquidity fund" data-symbol="buidl"
+     data-price-usd="1.0" data-price-inr="92.48"
+     style="animation-delay: 2.4s">
+    <div class="card-top">
+        <span class="symbol">#49 BUIDL</span>
+        <span class="change">+0.00%</span>
+    </div>
+    <h2>BlackRock USD Institutional Digital Liquidity Fund</h2>
+    <p class="price price-display">$1.00</p>
+    <p class="marketcap">Market Cap: $1,553,476,586</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+<a href="pages/aave.html" class="card-link">
+<div class="card down" data-rank="50" data-change="-0.2"
+     data-name="aave" data-symbol="aave"
+     data-price-usd="95.61" data-price-inr="8841.86"
+     style="animation-delay: 2.45s">
+    <div class="card-top">
+        <span class="symbol">#50 AAVE</span>
+        <span class="change">-0.20%</span>
+    </div>
+    <h2>Aave</h2>
+    <p class="price price-display">$95.61</p>
+    <p class="marketcap">Market Cap: $1,477,044,168</p>
+    <span class="pulse-line" aria-hidden="true"></span>
+</div>
+</a>
+
+    </section>
+
+        <section class="gainers-losers">
+        <div class="gl-block">
+            <h3>🚀 Top Gainers</h3>
+            <div class="gl-row">
+<div class="mini-card up">
+    <span class="symbol">OKB</span>
+    <h3>OKB</h3>
+    <p class="change">+3.17%</p>
+</div>
+
+<div class="mini-card up">
+    <span class="symbol">GRAM</span>
+    <h3>Gram (prev. Toncoin)</h3>
+    <p class="change">+2.75%</p>
+</div>
+
+<div class="mini-card up">
+    <span class="symbol">NEAR</span>
+    <h3>NEAR Protocol</h3>
+    <p class="change">+2.74%</p>
+</div>
+</div>
+        </div>
+        <div class="gl-block">
+            <h3>📉 Top Losers</h3>
+            <div class="gl-row">
+<div class="mini-card down">
+    <span class="symbol">RAIN</span>
+    <h3>Rain</h3>
+    <p class="change">-8.84%</p>
+</div>
+
+<div class="mini-card down">
+    <span class="symbol">CRO</span>
+    <h3>Cronos</h3>
+    <p class="change">-1.96%</p>
+</div>
+
+<div class="mini-card down">
+    <span class="symbol">XLM</span>
+    <h3>Stellar</h3>
+    <p class="change">-1.55%</p>
+</div>
+</div>
+        </div>
+    </section>
+
+        <section class="leaderboard-section">
+        <div class="lb-block">
+            <h3>📅 7-Day Leaderboard</h3>
+            <div class="leaderboard-row">
+            <span>LEO</span>
+            <span>LEO Token</span>
+            <span class="up">+0.70%</span>
+        </div><div class="leaderboard-row">
+            <span>TRX</span>
+            <span>TRON</span>
+            <span class="up">+0.26%</span>
+        </div><div class="leaderboard-row">
+            <span>USD1</span>
+            <span>USD1</span>
+            <span class="up">+0.08%</span>
+        </div><div class="leaderboard-row">
+            <span>USYC</span>
+            <span>Circle USYC</span>
+            <span class="up">+0.07%</span>
+        </div><div class="leaderboard-row">
+            <span>DAI</span>
+            <span>Dai</span>
+            <span class="up">+0.04%</span>
+        </div>
+        </div>
+        <div class="lb-block">
+            <h3>🗓️ 30-Day Leaderboard</h3>
+            <div class="leaderboard-row">
+            <span>FIGR_HELOC</span>
+            <span>Figure Heloc</span>
+            <span class="up">+2.82%</span>
+        </div><div class="leaderboard-row">
+            <span>LEO</span>
+            <span>LEO Token</span>
+            <span class="up">+2.46%</span>
+        </div><div class="leaderboard-row">
+            <span>USYC</span>
+            <span>Circle USYC</span>
+            <span class="up">+0.28%</span>
+        </div><div class="leaderboard-row">
+            <span>USDY</span>
+            <span>Ondo US Dollar Yield</span>
+            <span class="up">+0.20%</span>
+        </div><div class="leaderboard-row">
+            <span>USDF</span>
+            <span>Falcon USD</span>
+            <span class="up">+0.10%</span>
+        </div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Market Cap Comparison (3D)</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="marketCapChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>24h % Change</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="changeChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built with Python, Pandas, Matplotlib &amp; Seaborn | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    </main>
+    <script>window.dashboardCoins = [{"id": "bitcoin", "symbol": "BTC", "name": "Bitcoin", "price": 60430.0, "marketCap": 1215678841366.0, "volume": 27799532241.0, "change": 1.68925}, {"id": "ethereum", "symbol": "ETH", "name": "Ethereum", "price": 1700.36, "marketCap": 207857203307.0, "volume": 8045417296.0, "change": 2.00682}, {"id": "tether", "symbol": "USDT", "name": "Tether", "price": 0.998675, "marketCap": 174607655616.0, "volume": 38637354727.0, "change": 0.03612}, {"id": "binancecoin", "symbol": "BNB", "name": "BNB", "price": 550.98, "marketCap": 72467466534.0, "volume": 489106048.0, "change": 1.56975}, {"id": "usd-coin", "symbol": "USDC", "name": "USDC", "price": 0.999342, "marketCap": 68392671049.0, "volume": 9221791924.0, "change": 0.01209}, {"id": "ripple", "symbol": "XRP", "name": "XRP", "price": 0.913055, "marketCap": 57998274589.0, "volume": 1049926552.0, "change": -0.75055}, {"id": "solana", "symbol": "SOL", "name": "Solana", "price": 69.91, "marketCap": 41390657394.0, "volume": 1853035126.0, "change": 0.68113}, {"id": "tron", "symbol": "TRX", "name": "TRON", "price": 0.303915, "marketCap": 28887109955.0, "volume": 267397091.0, "change": -0.24149}, {"id": "figure-heloc", "symbol": "FIGR_HELOC", "name": "Figure Heloc", "price": 1.056, "marketCap": 28644056454.0, "volume": 102522.0, "change": -1.13763}, {"id": "hyperliquid", "symbol": "HYPE", "name": "Hyperliquid", "price": 61.44, "marketCap": 14605965370.0, "volume": 645694906.0, "change": 1.5156}, {"id": "zcash", "symbol": "ZEC", "name": "Zcash", "price": 778.84, "marketCap": 13279604055.0, "volume": 430696295.0, "change": 1.79693}, {"id": "monero", "symbol": "XMR", "name": "Monero", "price": 492.51, "marketCap": 9282475414.0, "volume": 92502374.0, "change": 1.28099}, {"id": "dogecoin", "symbol": "DOGE", "name": "Dogecoin", "price": 0.054372, "marketCap": 8529281406.0, "volume": 342616240.0, "change": -0.17646}, {"id": "leo-token", "symbol": "LEO", "name": "LEO Token", "price": 9.27, "marketCap": 8523353869.0, "volume": 643091.0, "change": 1.46516}, {"id": "whitebit", "symbol": "WBT", "name": "WhiteBIT Coin", "price": 58.0, "marketCap": 6880402447.0, "volume": 137674334.0, "change": 1.61912}, {"id": "chainlink", "symbol": "LINK", "name": "Chainlink", "price": 8.73, "marketCap": 6693186388.0, "volume": 155986040.0, "change": 2.21343}, {"id": "usds", "symbol": "USDS", "name": "USDS", "price": 0.999893, "marketCap": 6456135338.0, "volume": 60286973.0, "change": -0.04362}, {"id": "cardano", "symbol": "ADA", "name": "Cardano", "price": 0.142056, "marketCap": 5340251035.0, "volume": 184614683.0, "change": -0.04482}, {"id": "ethena-usde", "symbol": "USDE", "name": "Ethena USDe", "price": 0.999021, "marketCap": 4851482365.0, "volume": 18315809.0, "change": 0.02489}, {"id": "stellar", "symbol": "XLM", "name": "Stellar", "price": 0.125292, "marketCap": 4441351388.0, "volume": 81476732.0, "change": -1.55018}, {"id": "dai", "symbol": "DAI", "name": "Dai", "price": 1.0, "marketCap": 4360323849.0, "volume": 91108306.0, "change": -0.03217}, {"id": "bitcoin-cash", "symbol": "BCH", "name": "Bitcoin Cash", "price": 194.35, "marketCap": 3910548748.0, "volume": 75511588.0, "change": -1.54627}, {"id": "near", "symbol": "NEAR", "name": "NEAR Protocol", "price": 2.95, "marketCap": 3867842987.0, "volume": 379720786.0, "change": 2.73778}, {"id": "litecoin", "symbol": "LTC", "name": "Litecoin", "price": 39.63, "marketCap": 3086958993.0, "volume": 158097240.0, "change": 0.65451}, {"id": "canton-network", "symbol": "CC", "name": "Canton", "price": 0.073806, "marketCap": 2960619474.0, "volume": 6631537.0, "change": -0.79107}, {"id": "avalanche-2", "symbol": "AVAX", "name": "Avalanche", "price": 6.57, "marketCap": 2934917125.0, "volume": 119585109.0, "change": 0.81134}, {"id": "tether-gold", "symbol": "XAUT", "name": "Tether Gold", "price": 3569.52, "marketCap": 2887217639.0, "volume": 134715427.0, "change": 0.91427}, {"id": "ripple-usd", "symbol": "RLUSD", "name": "Ripple USD", "price": 0.999944, "marketCap": 2873498224.0, "volume": 201958837.0, "change": -0.03817}, {"id": "usd1-wlfi", "symbol": "USD1", "name": "USD1", "price": 0.999452, "marketCap": 2847467835.0, "volume": 599798010.0, "change": 0.03496}, {"id": "uniswap", "symbol": "UNI", "name": "Uniswap", "price": 4.64, "marketCap": 2819543148.0, "volume": 181840159.0, "change": -0.52248}, {"id": "the-open-network", "symbol": "GRAM", "name": "Gram (prev. Toncoin)", "price": 0.964942, "marketCap": 2775342734.0, "volume": 28049724.0, "change": 2.74937}, {"id": "sui", "symbol": "SUI", "name": "Sui", "price": 0.641522, "marketCap": 2656114974.0, "volume": 187004718.0, "change": 0.48185}, {"id": "global-dollar", "symbol": "USDG", "name": "Global Dollar", "price": 1.0, "marketCap": 2600221963.0, "volume": 412873433.0, "change": -0.02936}, {"id": "ondo-us-dollar-yield", "symbol": "USDY", "name": "Ondo US Dollar Yield", "price": 1.15, "marketCap": 2370005554.0, "volume": 2745714.0, "change": -0.1042}, {"id": "paypal-usd", "symbol": "PYUSD", "name": "PayPal USD", "price": 0.999363, "marketCap": 2322591196.0, "volume": 21922880.0, "change": -0.08598}, {"id": "rain", "symbol": "RAIN", "name": "Rain", "price": 0.00324224, "marketCap": 2316217980.0, "volume": 10567073.0, "change": -8.84284}, {"id": "hedera-hashgraph", "symbol": "HBAR", "name": "Hedera", "price": 0.050465, "marketCap": 2237497770.0, "volume": 26155610.0, "change": -0.47813}, {"id": "bittensor", "symbol": "TAO", "name": "Bittensor", "price": 187.64, "marketCap": 2202695572.0, "volume": 64029268.0, "change": 1.65939}, {"id": "shiba-inu", "symbol": "SHIB", "name": "Shiba Inu", "price": 3.55e-06, "marketCap": 2091752007.0, "volume": 32506153.0, "change": -1.42989}, {"id": "crypto-com-chain", "symbol": "CRO", "name": "Cronos", "price": 0.03995984, "marketCap": 2076939219.0, "volume": 4164287.0, "change": -1.95667}, {"id": "spiko-amundi-overnight-swap-fund-eur", "symbol": "EURSAFO", "name": "Spiko Amundi Overnight Swap Fund (EUR)", "price": 1.12, "marketCap": 2054871775.0, "volume": 0.0, "change": 0.15643}, {"id": "quant-network", "symbol": "QNT", "name": "Quant", "price": 140.51, "marketCap": 2044688181.0, "volume": 38999134.0, "change": -0.06609}, {"id": "hashnote-usyc", "symbol": "USYC", "name": "Circle USYC", "price": 1.14, "marketCap": 2016987416.0, "volume": 0.0, "change": 0.0}, {"id": "memecore", "symbol": "M", "name": "MemeCore", "price": 0.750497, "marketCap": 1726159205.0, "volume": 1334450.0, "change": 1.12423}, {"id": "falcon-finance", "symbol": "USDF", "name": "Falcon USD", "price": 0.995728, "marketCap": 1711375007.0, "volume": 371584.0, "change": 0.02619}, {"id": "okb", "symbol": "OKB", "name": "OKB", "price": 80.85, "marketCap": 1698188100.0, "volume": 14091853.0, "change": 3.17264}, {"id": "united-stables", "symbol": "U", "name": "United Stables", "price": 0.999841, "marketCap": 1640874439.0, "volume": 246575823.0, "change": -0.0081}, {"id": "pax-gold", "symbol": "PAXG", "name": "PAX Gold", "price": 3569.21, "marketCap": 1596566814.0, "volume": 116136916.0, "change": 0.86494}, {"id": "blackrock-usd-institutional-digital-liquidity-fund", "symbol": "BUIDL", "name": "BlackRock USD Institutional Digital Liquidity Fund", "price": 1.0, "marketCap": 1553476586.0, "volume": 0.0, "change": 0.0}, {"id": "aave", "symbol": "AAVE", "name": "Aave", "price": 95.61, "marketCap": 1477044168.0, "volume": 138866184.0, "change": -0.20497}];</script>
+    <script src="app.js"></script>
+</body>
+</html>
