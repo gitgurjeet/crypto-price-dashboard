@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tether (USDT) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Tether <span style="color:#888;font-size:0.5em;">(USDT)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card up" data-rank="1" data-change="0.04">
+            <div class="card-top">
+                <span class="symbol">USDT</span>
+                <span class="change">+0.04%</span>
+            </div>
+            <h2>Tether</h2>
+            <p class="price">$1.00</p>
+            <p class="marketcap">Market Cap: $174,607,655,616</p>
+            <p class="marketcap">24h Volume: $38,637,354,727</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card">
+            <h2>Note</h2>
+            <p class="price" style="font-size:1em;">Stablecoin — price is pegged, so trend and forecast charts are not shown.</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "tether", "symbol": "USDT", "name": "Tether", "price": 0.998675, "marketCap": 174607655616.0, "volume": 38637354727.0, "change": 0.03612};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

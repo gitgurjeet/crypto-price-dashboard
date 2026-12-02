@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>USDC (USDC) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>USDC <span style="color:#888;font-size:0.5em;">(USDC)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card up" data-rank="1" data-change="0.01">
+            <div class="card-top">
+                <span class="symbol">USDC</span>
+                <span class="change">+0.01%</span>
+            </div>
+            <h2>USDC</h2>
+            <p class="price">$1.00</p>
+            <p class="marketcap">Market Cap: $68,392,671,049</p>
+            <p class="marketcap">24h Volume: $9,221,791,924</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card">
+            <h2>Note</h2>
+            <p class="price" style="font-size:1em;">Stablecoin — price is pegged, so trend and forecast charts are not shown.</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "usd-coin", "symbol": "USDC", "name": "USDC", "price": 0.999342, "marketCap": 68392671049.0, "volume": 9221791924.0, "change": 0.01209};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

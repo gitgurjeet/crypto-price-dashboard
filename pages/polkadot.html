@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Polkadot (DOT) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Polkadot <span style="color:#888;font-size:0.5em;">(DOT)</span></h1>
+        <p class="updated">Last updated: 13 Sep 2026, 04:00 PM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-3.66">
+            <div class="card-top">
+                <span class="symbol">DOT</span>
+                <span class="change">-3.66%</span>
+            </div>
+            <h2>Polkadot</h2>
+            <p class="price">$1.00</p>
+            <p class="marketcap">Market Cap: $1,710,032,235</p>
+            <p class="marketcap">24h Volume: $108,652,617</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-medium">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">Medium</p>
+            <p class="marketcap">Volatility (30d): 3.69%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Downtrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much DOT you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Polkadot every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$15,206.69</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="up">+$2,206.69 (+16.97%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>15.23%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>08 Sep</span>
+            <span>Predicted: $0.90</span>
+            <span>Actual: $1.06</span>
+        </div><div class="accuracy-row">
+            <span>09 Sep</span>
+            <span>Predicted: $0.90</span>
+            <span>Actual: $1.25</span>
+        </div><div class="accuracy-row">
+            <span>10 Sep</span>
+            <span>Predicted: $0.91</span>
+            <span>Actual: $1.12</span>
+        </div><div class="accuracy-row">
+            <span>11 Sep</span>
+            <span>Predicted: $0.91</span>
+            <span>Actual: $1.10</span>
+        </div><div class="accuracy-row">
+            <span>12 Sep</span>
+            <span>Predicted: $0.92</span>
+            <span>Actual: $1.04</span>
+        </div><div class="accuracy-row">
+            <span>13 Sep</span>
+            <span>Predicted: $0.93</span>
+            <span>Actual: $1.02</span>
+        </div><div class="accuracy-row">
+            <span>13 Sep</span>
+            <span>Predicted: $0.93</span>
+            <span>Actual: $1.00</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Polkadot Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Polkadot 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "polkadot", "symbol": "DOT", "name": "Polkadot", "price": 1.004, "marketCap": 1710032235.0, "volume": 108652617.0, "change": -3.65506, "weeklyPrices": [1.009699, 0.934814, 0.824532, 0.884559, 0.83599, 0.825785, 0.758133, 0.823783, 0.804891, 0.761219, 0.89927, 0.839708, 1.061941], "currentPrice": 1.004126};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

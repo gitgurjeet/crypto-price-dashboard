@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CryptoPulse - Crypto Analytics Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <h1>CryptoPulse</h1>
+        <p class="tagline">Live crypto prices, trends &amp; AI-powered forecasts — all in one place.</p>
+        <a href="dashboard.html" class="cta-button">Explore Coins</a>
+    </header>
+
+    <section class="landing-section">
+        <h2>Crypto 101</h2>
+        <p><strong>Cryptocurrency:</strong> A digital currency secured by cryptography, running on decentralized networks called blockchains.</p>
+        <p><strong>Market Cap:</strong> Total value of a coin — price multiplied by circulating supply. Used to rank coins.</p>
+        <p><strong>Volatility:</strong> How much a coin's price swings up and down over time. Crypto is known for high volatility.</p>
+        <p><strong>Stablecoin:</strong> A cryptocurrency pegged to a stable asset (usually USD), designed to hold a steady $1 value.</p>
+    </section>
+
+    <section class="landing-section">
+        <h2>How It Works</h2>
+        <p>1. We fetch live prices for the top cryptocurrencies from the CoinGecko API.</p>
+        <p>2. Historical price data is analyzed to visualize trends over the last 90 days.</p>
+        <p>3. A statistical forecasting model (Prophet) predicts each coin's price for the next 7 days.</p>
+        <p>4. Click any coin to see its full breakdown — stats, trend chart, and forecast.</p>
+    </section>
+
+    <section class="landing-section">
+        <h2>About the Project</h2>
+        <p>CryptoPulse is a crypto analytics dashboard built with Python, Pandas, Prophet, and Matplotlib. It combines real-time market data with time-series forecasting to help users compare coins and understand short-term price trends at a glance.</p>
+    </section>
+
+    <section class="landing-section disclaimer">
+        <h2>Disclaimer</h2>
+        <p>Price forecasts shown are generated using statistical modeling on historical data. They are estimates, not financial advice. Cryptocurrency markets are highly volatile and predictions may not reflect actual future prices.</p>
+    </section>
+
+    <footer>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+</body>
+</html>

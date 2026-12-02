@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bitway (BTW) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Bitway <span style="color:#888;font-size:0.5em;">(BTW)</span></h1>
+        <p class="updated">Last updated: 24 Oct 2026, 08:59 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-7.81">
+            <div class="card-top">
+                <span class="symbol">BTW</span>
+                <span class="change">-7.81%</span>
+            </div>
+            <h2>Bitway</h2>
+            <p class="price">$1.75</p>
+            <p class="marketcap">Market Cap: $2,633,031,198</p>
+            <p class="marketcap">24h Volume: $14,162,054</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-high">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">High</p>
+            <p class="marketcap">Volatility (30d): 13.91%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Downtrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much BTW you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Bitway every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$80,440.16</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="up">+$67,440.16 (+518.77%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>17.54%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>19 Oct</span>
+            <span>Predicted: $2.00</span>
+            <span>Actual: $2.41</span>
+        </div><div class="accuracy-row">
+            <span>20 Oct</span>
+            <span>Predicted: $2.01</span>
+            <span>Actual: $1.96</span>
+        </div><div class="accuracy-row">
+            <span>21 Oct</span>
+            <span>Predicted: $2.10</span>
+            <span>Actual: $2.03</span>
+        </div><div class="accuracy-row">
+            <span>22 Oct</span>
+            <span>Predicted: $2.17</span>
+            <span>Actual: $1.64</span>
+        </div><div class="accuracy-row">
+            <span>23 Oct</span>
+            <span>Predicted: $2.16</span>
+            <span>Actual: $1.94</span>
+        </div><div class="accuracy-row">
+            <span>24 Oct</span>
+            <span>Predicted: $2.24</span>
+            <span>Actual: $1.76</span>
+        </div><div class="accuracy-row">
+            <span>24 Oct</span>
+            <span>Predicted: $2.24</span>
+            <span>Actual: $1.75</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Bitway Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Bitway 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "bitway", "symbol": "BTW", "name": "Bitway", "price": 1.75, "marketCap": 2633031198.0, "volume": 14162054.0, "change": -7.81026, "weeklyPrices": [0.071453, 0.080146, 0.213925, 0.398456, 0.427481, 0.400499, 0.447192, 0.732524, 0.748356, 1.214855, 1.246275, 1.624107, 2.408283], "currentPrice": 1.745402};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>World Liberty Financial (WLFI) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>World Liberty Financial <span style="color:#888;font-size:0.5em;">(WLFI)</span></h1>
+        <p class="updated">Last updated: 13 Sep 2026, 04:00 PM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card up" data-rank="1" data-change="0.02">
+            <div class="card-top">
+                <span class="symbol">WLFI</span>
+                <span class="change">+0.02%</span>
+            </div>
+            <h2>World Liberty Financial</h2>
+            <p class="price">$0.06</p>
+            <p class="marketcap">Market Cap: $1,817,601,544</p>
+            <p class="marketcap">24h Volume: $73,134,246</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-low">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">Low</p>
+            <p class="marketcap">Volatility (30d): 1.92%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Uptrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much WLFI you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into World Liberty Financial every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$12,934.63</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="down">-$65.37 (-0.50%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>1.2%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>08 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>09 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>10 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>11 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>12 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>13 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div><div class="accuracy-row">
+            <span>13 Sep</span>
+            <span>Predicted: $0.06</span>
+            <span>Actual: $0.06</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>World Liberty Financial Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>World Liberty Financial 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "world-liberty-financial", "symbol": "WLFI", "name": "World Liberty Financial", "price": 0.057199, "marketCap": 1817601544.0, "volume": 73134246.0, "change": 0.02272, "weeklyPrices": [0.059818, 0.05876, 0.059287, 0.058159, 0.057632, 0.056907, 0.054635, 0.055228, 0.054885, 0.060599, 0.057498, 0.057462, 0.056435], "currentPrice": 0.05714};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

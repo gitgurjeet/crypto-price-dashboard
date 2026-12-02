@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TRON (TRX) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>TRON <span style="color:#888;font-size:0.5em;">(TRX)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-0.24">
+            <div class="card-top">
+                <span class="symbol">TRX</span>
+                <span class="change">-0.24%</span>
+            </div>
+            <h2>TRON</h2>
+            <p class="price">$0.30</p>
+            <p class="marketcap">Market Cap: $28,887,109,955</p>
+            <p class="marketcap">24h Volume: $267,397,091</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-low">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">Low</p>
+            <p class="marketcap">Volatility (30d): 1.58%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Downtrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much TRX you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into TRON every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$12,016.17</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="down">-$983.83 (-7.57%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>0.68%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>18 Nov</span>
+            <span>Predicted: $0.31</span>
+            <span>Actual: $0.31</span>
+        </div><div class="accuracy-row">
+            <span>19 Nov</span>
+            <span>Predicted: $0.31</span>
+            <span>Actual: $0.31</span>
+        </div><div class="accuracy-row">
+            <span>20 Nov</span>
+            <span>Predicted: $0.31</span>
+            <span>Actual: $0.31</span>
+        </div><div class="accuracy-row">
+            <span>21 Nov</span>
+            <span>Predicted: $0.31</span>
+            <span>Actual: $0.30</span>
+        </div><div class="accuracy-row">
+            <span>22 Nov</span>
+            <span>Predicted: $0.30</span>
+            <span>Actual: $0.30</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.30</span>
+            <span>Actual: $0.31</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.30</span>
+            <span>Actual: $0.30</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>TRON Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>TRON 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "tron", "symbol": "TRX", "name": "TRON", "price": 0.303915, "marketCap": 28887109955.0, "volume": 267397091.0, "change": -0.24149, "weeklyPrices": [0.336221, 0.322215, 0.338838, 0.332834, 0.342008, 0.334343, 0.335422, 0.327175, 0.331206, 0.33118, 0.321396, 0.31738, 0.307932], "currentPrice": 0.303941};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

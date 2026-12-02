@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rain (RAIN) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Rain <span style="color:#888;font-size:0.5em;">(RAIN)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-8.84">
+            <div class="card-top">
+                <span class="symbol">RAIN</span>
+                <span class="change">-8.84%</span>
+            </div>
+            <h2>Rain</h2>
+            <p class="price">$0.00</p>
+            <p class="marketcap">Market Cap: $2,316,217,980</p>
+            <p class="marketcap">24h Volume: $10,567,073</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-high">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">High</p>
+            <p class="marketcap">Volatility (30d): 10.06%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Downtrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much RAIN you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Rain every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$4,735.01</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="down">-$8,264.99 (-63.58%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>21.3%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>18 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>19 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>20 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>21 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>22 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.00</span>
+            <span>Actual: $0.00</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Rain Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Rain 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "rain", "symbol": "RAIN", "name": "Rain", "price": 0.00324224, "marketCap": 2316217980.0, "volume": 10567073.0, "change": -8.84284, "weeklyPrices": [0.018158, 0.016892, 0.016191, 0.014043, 0.013099, 0.012613, 0.011546, 0.009984, 0.009542, 0.007185, 0.006535, 0.00392, 0.004578], "currentPrice": 0.003243};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

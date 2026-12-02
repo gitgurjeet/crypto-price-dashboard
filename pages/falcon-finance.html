@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Falcon USD (USDF) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Falcon USD <span style="color:#888;font-size:0.5em;">(USDF)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card up" data-rank="1" data-change="0.03">
+            <div class="card-top">
+                <span class="symbol">USDF</span>
+                <span class="change">+0.03%</span>
+            </div>
+            <h2>Falcon USD</h2>
+            <p class="price">$1.00</p>
+            <p class="marketcap">Market Cap: $1,711,375,007</p>
+            <p class="marketcap">24h Volume: $371,584</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-low">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">Low</p>
+            <p class="marketcap">Volatility (30d): 0.06%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Uptrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much USDF you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Falcon USD every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$13,003.74</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="up">+$3.74 (+0.03%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>0.11%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>18 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>19 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>20 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>21 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>22 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $1.00</span>
+            <span>Actual: $1.00</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Falcon USD Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Falcon USD 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "falcon-finance", "symbol": "USDF", "name": "Falcon USD", "price": 0.995728, "marketCap": 1711375007.0, "volume": 371584.0, "change": 0.02619, "weeklyPrices": [0.996206, 0.99582, 0.997273, 0.996094, 0.995694, 0.995885, 0.995917, 0.994773, 0.994893, 0.995045, 0.991978, 0.9947, 0.996623], "currentPrice": 0.995739};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ripple USD (RLUSD) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Ripple USD <span style="color:#888;font-size:0.5em;">(RLUSD)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-0.04">
+            <div class="card-top">
+                <span class="symbol">RLUSD</span>
+                <span class="change">-0.04%</span>
+            </div>
+            <h2>Ripple USD</h2>
+            <p class="price">$1.00</p>
+            <p class="marketcap">Market Cap: $2,873,498,224</p>
+            <p class="marketcap">24h Volume: $201,958,837</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card">
+            <h2>Note</h2>
+            <p class="price" style="font-size:1em;">Stablecoin — price is pegged, so trend and forecast charts are not shown.</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "ripple-usd", "symbol": "RLUSD", "name": "Ripple USD", "price": 0.999944, "marketCap": 2873498224.0, "volume": 201958837.0, "change": -0.03817};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

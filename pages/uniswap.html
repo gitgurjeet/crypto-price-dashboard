@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Uniswap (UNI) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Uniswap <span style="color:#888;font-size:0.5em;">(UNI)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card down" data-rank="1" data-change="-0.52">
+            <div class="card-top">
+                <span class="symbol">UNI</span>
+                <span class="change">-0.52%</span>
+            </div>
+            <h2>Uniswap</h2>
+            <p class="price">$4.64</p>
+            <p class="marketcap">Market Cap: $2,819,543,148</p>
+            <p class="marketcap">24h Volume: $181,840,159</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-high">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">High</p>
+            <p class="marketcap">Volatility (30d): 6.01%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Downtrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much UNI you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Uniswap every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$8,934.76</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="down">-$4,065.24 (-31.27%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>18.35%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>18 Nov</span>
+            <span>Predicted: $6.04</span>
+            <span>Actual: $5.31</span>
+        </div><div class="accuracy-row">
+            <span>19 Nov</span>
+            <span>Predicted: $5.79</span>
+            <span>Actual: $5.18</span>
+        </div><div class="accuracy-row">
+            <span>20 Nov</span>
+            <span>Predicted: $5.63</span>
+            <span>Actual: $4.93</span>
+        </div><div class="accuracy-row">
+            <span>21 Nov</span>
+            <span>Predicted: $5.70</span>
+            <span>Actual: $4.47</span>
+        </div><div class="accuracy-row">
+            <span>22 Nov</span>
+            <span>Predicted: $5.70</span>
+            <span>Actual: $4.74</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $5.69</span>
+            <span>Actual: $4.68</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $5.54</span>
+            <span>Actual: $4.65</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Uniswap Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Uniswap 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "uniswap", "symbol": "UNI", "name": "Uniswap", "price": 4.64, "marketCap": 2819543148.0, "volume": 181840159.0, "change": -0.52248, "weeklyPrices": [4.269456, 5.843679, 6.747873, 6.364786, 10.21874, 8.885518, 8.557249, 7.536511, 7.431297, 7.074341, 7.215236, 6.663533, 5.312724], "currentPrice": 4.645245};</script>
+    <script src="../app.js"></script>
+</body>
+</html>

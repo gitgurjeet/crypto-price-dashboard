@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gram (prev. Toncoin) (GRAM) - Crypto Dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="coin-page">
+    <header>
+        <h1>Gram (prev. Toncoin) <span style="color:#888;font-size:0.5em;">(GRAM)</span></h1>
+        <p class="updated">Last updated: 23 Nov 2026, 08:24 AM</p>
+    </header>
+
+    <section class="cards-grid">
+        <div class="card up" data-rank="1" data-change="2.75">
+            <div class="card-top">
+                <span class="symbol">GRAM</span>
+                <span class="change">+2.75%</span>
+            </div>
+            <h2>Gram (prev. Toncoin)</h2>
+            <p class="price">$0.96</p>
+            <p class="marketcap">Market Cap: $2,775,342,734</p>
+            <p class="marketcap">24h Volume: $28,049,724</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+        <div class="card risk-medium">
+            <h2>Risk Level</h2>
+            <p class="price" style="font-size:1.2em;">Medium</p>
+            <p class="marketcap">Volatility (30d): 3.28%</p>
+        </div>
+        <div class="card">
+            <h2>Trend</h2>
+            <p class="price" style="font-size:1.2em;">Uptrend</p>
+            <span class="pulse-line" aria-hidden="true"></span>
+        </div>
+            
+    </section>
+
+        <section class="calculator-section">
+        <div class="calc-card">
+            <h3>💰 Buy Calculator</h3>
+            <div class="calc-row">
+                <select id="calcCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="calcAmount" placeholder="Enter amount" min="0" step="any">
+            </div>
+            <p class="calc-result" id="calcResult">Enter an amount to see how much GRAM you'd get.</p>
+        </div>
+    </section>
+
+    <section class="dca-section">
+        <div class="calc-card">
+            <h3>📈 What if you invested weekly?</h3>
+            <p class="dca-copy">Enter a weekly amount to simulate investing it into Gram (prev. Toncoin) every week over the last 13 weeks:</p>
+            <div class="calc-row">
+                <select id="dcaCurrency">
+                    <option value="usd">USD ($)</option>
+                    <option value="inr">INR (₹)</option>
+                </select>
+                <input type="number" id="dcaAmount" placeholder="Weekly amount" min="0" step="any" value="1000">
+            </div>
+            <div class="dca-stats" id="dcaStats">
+                <div><span>Total Invested</span><strong id="dcaInvested">$13,000.00</strong></div>
+                <div><span>Current Value</span><strong id="dcaValue">$9,514.80</strong></div>
+                <div><span>Profit/Loss</span><strong id="dcaProfit" class="down">-$3,485.20 (-26.81%)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="accuracy-section">
+        <div class="calc-card">
+            <h3>🎯 How accurate was our last forecast?</h3>
+            <p class="dca-copy">We tested our model by predicting the last 7 days using only earlier data, then compared it to what actually happened.</p>
+            <div class="accuracy-stats">
+                <div><span>Average Error</span><strong>1.84%</strong></div>
+            </div>
+            <div class="accuracy-table"><div class="accuracy-row">
+            <span>18 Nov</span>
+            <span>Predicted: $1.03</span>
+            <span>Actual: $1.08</span>
+        </div><div class="accuracy-row">
+            <span>19 Nov</span>
+            <span>Predicted: $1.01</span>
+            <span>Actual: $1.02</span>
+        </div><div class="accuracy-row">
+            <span>20 Nov</span>
+            <span>Predicted: $0.99</span>
+            <span>Actual: $1.02</span>
+        </div><div class="accuracy-row">
+            <span>21 Nov</span>
+            <span>Predicted: $0.98</span>
+            <span>Actual: $0.98</span>
+        </div><div class="accuracy-row">
+            <span>22 Nov</span>
+            <span>Predicted: $0.99</span>
+            <span>Actual: $0.95</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.98</span>
+            <span>Actual: $0.98</span>
+        </div><div class="accuracy-row">
+            <span>23 Nov</span>
+            <span>Predicted: $0.96</span>
+            <span>Actual: $0.96</span>
+        </div></div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-box">
+            <h3>Gram (prev. Toncoin) Price Trend</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinTrendChart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Gram (prev. Toncoin) 7-Day Forecast</h3>
+            <div class="chart-frame dynamic-chart"><canvas id="coinForecastChart"></canvas></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="../dashboard.html" style="color:#4facfe;">&larr; Back to Explore Coins</a></p>
+        <p>Built with Python, Pandas, Matplotlib, Seaborn &amp; Prophet | Data: CoinGecko API | BY: GURJEET SINGH KANG</p>
+    </footer>
+    <script>window.coinSnapshot = {"id": "the-open-network", "symbol": "GRAM", "name": "Gram (prev. Toncoin)", "price": 0.964942, "marketCap": 2775342734.0, "volume": 28049724.0, "change": 2.74937, "weeklyPrices": [1.440348, 1.317099, 1.401521, 1.322674, 1.472385, 1.481602, 1.523998, 1.374655, 1.34832, 1.229166, 1.175189, 1.139724, 1.077786], "currentPrice": 0.963797};</script>
+    <script src="../app.js"></script>
+</body>
+</html>
